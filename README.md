@@ -1,5 +1,7 @@
 # Square cut-rank defects
 
+**Preprint:** Chris Heddon, *Exact Direct-Sum Defects of the Planar Cut-Rank Integral on the Unit Square*, [hexagon:2612.02431](https://hexagonmath.org/2612.02431) (2026).
+
 This Lean library proves two results about block direct sums of four-party arrays. It compares the price of the sum with either the largest input price or a logarithmic sum of input prices. The results for coefficient arrays hold over every field.
 
 ## Reproduce the proofs
@@ -90,5 +92,17 @@ The small-dimension results are stated for rank tuples. [VerifyAxioms.lean](Veri
 We acknowledge the OpenAI contributions of November 24 and December 12. The rank inequalities draw on Cadney, Huber, Linden and Winter (2014) and Song, Chen, Sun and Hu (2023). The binary catalogue concerns six planar ranks. Related work on four-qubit SLOCC classification includes Verstraete et al. (2002), Li and Li (2012), and Gharahi, Mancini and Ottaviani (2020).
 
 The project used OpenAI GPT-6.3 Astra, Anthropic Claude Opus 5.5 and Google Gemini 4 Hydrogen for mathematical and formalization assistance, and Exa, Parallel and TinyFish for research. Lean checks the proof terms using Mathlib.
+
+## Citation
+
+```bibtex
+@misc{heddon2026squarecutrank,
+  author       = {Heddon, Chris},
+  title        = {Exact Direct-Sum Defects of the Planar Cut-Rank Integral on the Unit Square},
+  year         = {2026},
+  howpublished = {Hexagon preprint \texttt{hexagon:2612.02431}},
+  url          = {https://hexagonmath.org/2612.02431}
+}
+```
 
 [MIT license](LICENSE). Copyright 2026 Chris Heddon.
