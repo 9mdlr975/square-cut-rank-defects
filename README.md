@@ -1,8 +1,11 @@
 # Square cut-rank defects
 
-**Preprint:** Chris Heddon, *Exact Direct-Sum Defects of the Planar Cut-Rank Integral on the Unit Square*, [hexagon:2612.02431](https://hexagonmath.org/2612.02431) (2026).
+**Chris Heddon** · [Paper (`hexagon:2612.02431`)](https://hexagonmath.org/2612.02431) · [Theorem A (`154` vs `155` crossover)](SquareCutRank/TheoremA.lean#L65-L76) · [Theorem B](SquareCutRank/TheoremB.lean) · [Axiom audit](VerifyAxioms.lean)
 
-This Lean library proves two results about block direct sums of four-party arrays. It compares the price of the sum with either the largest input price or a logarithmic sum of input prices. The results for coefficient arrays hold over every field.
+OpenAI's November 24 and December 12, 2026 tensor geometry preprints ([`openai/math`](https://github.com/openai/math)) introduce the planar cut-rank integral and note that it fails direct-sum additivity. This Lean 4 library computes **exact closed forms** for that direct-sum defect on the unit square, over every field $K$:
+
+- **Theorem A (max benchmark):** For three summands ($m = 3$), perpendicular full matchings are the worst case through local dimension $d = 154$, and single-side wire tensors become the worst case from $d = 155$ onward (with no further switch at any larger dimension). See [`theoremA_crossover_154_155`](SquareCutRank/TheoremA.lean#L65-L76).
+- **Theorem B (spectral benchmark):** For every integer $d \ge 6$, there is an exact least upper bound $F(d)$ over all nonempty finite direct sums of nonzero arrays that no finite sum can attain (via a $\sqrt{2}$ irrationality descent).
 
 ## Reproduce the proofs
 
@@ -12,9 +15,15 @@ Install Lean through Elan. From the repository root, run
 lake exe cache get && ./verify.sh
 ```
 
-The toolchain file selects Lean 4.34.1. The Lake manifest pins Mathlib at `d13f23b723b8a846827a245b89c10fc7d3f11612` and fixes its dependencies. The cache command downloads compiled dependencies. The verification script scans the proof sources, builds `SquareCutRank`, and checks the axiom report for every named theorem. It accepts only `propext`, `Classical.choice`, and `Quot.sound`. All proofs use Lean's default heartbeat limit.
+| Verification | Result |
+| --- | --- |
+| Lean toolchain | `4.34.1` (Mathlib pinned at `d13f23b7`) |
+| Readable Lean source & audit | `9,189` lines (`11` `SquareCutRank.*` modules + `VerifyAxioms.lean`) |
+| Audited declarations | `68` |
+| `sorry` / custom axioms | `0` (`propext`, `Classical.choice`, `Quot.sound` only) |
+| Heartbeat limit | Default (zero overrides) |
 
-For a build alone, run `lake build`. To inspect the reports after building, run `lake env lean VerifyAxioms.lean`.
+The verification script scans the proof sources, builds `SquareCutRank`, and checks the axiom report for every named declaration. For a build alone, run `lake build`. To inspect the axiom reports after building, run `lake env lean VerifyAxioms.lean`.
 
 ## The two prices
 
@@ -40,7 +49,7 @@ $$
 2\log m+\max\{S,\ tJ_m(d^2,k)\}.
 $$
 
-A maximizing family can consist entirely of single sides or entirely of full matchings. For each fixed $m$ their values cross once for real $d>1$. For $m=3$, matchings win through $d=154$ and sides win from $d=155$. Sides win for every $m\ge3$ once $d\ge256$.
+A maximizing (worst-case defect) family can consist entirely of single sides or entirely of full matchings. For each fixed $m$ their values cross once for real $d>1$. For $m=3$, full matchings are the worst case through $d=154$ and single sides are the worst case from $d=155$ onward. Single sides are the worst case for every $m\ge3$ once $d\ge256$.
 
 ## Theorem B
 
@@ -89,9 +98,9 @@ The small-dimension results are stated for rank tuples. [VerifyAxioms.lean](Veri
 
 ## Prior work and provenance
 
-We acknowledge the OpenAI contributions of November 24 and December 12. The rank inequalities draw on Cadney, Huber, Linden and Winter (2014) and Song, Chen, Sun and Hu (2023). The binary catalogue concerns six planar ranks. Related work on four-qubit SLOCC classification includes Verstraete et al. (2002), Li and Li (2012), and Gharahi, Mancini and Ottaviani (2020).
+We acknowledge OpenAI's tensor geometry preprints of November 24 (*Euclidean geometry in the asymptotic spectrum of tensors*) and December 12, 2026 (*Arithmetic tensor geometry*) in [`github.com/openai/math`](https://github.com/openai/math). The rank inequalities draw on Cadney, Huber, Linden and Winter (2014) and Song, Chen, Sun and Hu (2023). The binary catalogue concerns six planar ranks. Related work on four-qubit SLOCC classification includes Verstraete et al. (2002), Li and Li (2012), and Gharahi, Mancini and Ottaviani (2020).
 
-The project used OpenAI GPT-6.3 Astra, Anthropic Claude Opus 5.5 and Google Gemini 4 Hydrogen for mathematical and formalization assistance, and Exa, Parallel and TinyFish for research. Lean checks the proof terms using Mathlib.
+**Build provenance:** Chris Heddon selected the problem and verification gates. OpenAI `GPT-6.3 Astra Persistent` discovered and formally proved the library in Lean 4 (`14.5` hours), with `GPT-6.3 Astra` (`xhigh`) handling clean-room factoring and PDF refereeing. Anthropic `Claude Opus 5.5` (`max`) served as hostile mathematical referee. Google `Gemini 4 Neon` (`xhigh`) drafted and repaired the 29-page manuscript, and `Gemini 4 Hydrogen` (`xhigh`) ran independent Lean replays, clean rebuilds, and axiom/citation audits. End-to-end wall time was about `25` hours, with all Lean builds and kernel checks running locally on two stock 48 GB Apple Silicon MacBook Pros (M4 Pro and M5 Pro). Research search used Exa, Parallel, and TinyFish. Lean checks every proof term using Mathlib.
 
 ## Citation
 
